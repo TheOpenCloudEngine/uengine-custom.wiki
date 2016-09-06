@@ -111,8 +111,11 @@ public class JobIdCreationActivityFilter implements ActivityFilter, Serializable
 
         /* jobId체크 포인트 */
         if(jobId != null) {
-            /* 2. 없으면 activity로부터 넘겨받은 어떤 특정 값으로 jobId를 생성한다. */
+            /* 2. 없으면 activity로부터 넘겨받은 어떤 특정 값으로 jobId를 생성한다. 
+                  이 예제에서는 activity로 넘겨받는 키 값은 "specialIdFromActivity"라고 가정한다.
+            */
             String specialIdFromActivity = (String)instance.getProperty(activity.getTracingTag(), "specialIdFromActivity");
+
             /* jobId 생성한다 */
             jobId = specialIdFromActivity;
 

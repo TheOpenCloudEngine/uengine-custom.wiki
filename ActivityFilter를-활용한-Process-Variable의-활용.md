@@ -64,6 +64,15 @@ public class TestActivityFilter implements ActivityFilter, Serializable {
 
 ## ActivityFilter를 활용한 비지니스 로직
 
+### Concept
+Activity가 수행되고 받은 유니크한 값을 'jobId'로 설정하고 BPM이 수행될 때마다 해당 'jobId'를 Activity 단계별로 넘겨 받아 특정한 작업을 수행한다. 결국 모든 Activity에서 프로세스 변수인 'jobId'를 접근하는 컨셉이다. 
+
+1. 모델링을 할 때 jobId를 프로세스 변수로 설정한다.
+2. 단계별 afterExceute 시점에 인스턴스에 존재하는 프로세스 변수 'jobId'의 값을 체크한다.
+3. 없다면 Activity로부터 jobId에 생성할 특정 값을 넘겨받고 유니크한 값을 생성한 이후 프로세스 변수 'jobId'에 값을 세팅한다.
+4. 이후 단계별 Activity마다 프로세스 변수 'jobId'에 접근해 값을 가져오고 원하는 비지니스 로직을 태운다.
+
+
 ```
 package org.uengine.components.activityfilters;
 
@@ -123,7 +132,7 @@ public class JobIdCreationActivityFilter implements ActivityFilter, Serializable
 ```
 
 ## Activity Filter Configuration
-Activity Filter를 만들면 uengine.properties에 해당 액티비티를 설정해야 한다.
+Activity Filter를 만들면 uengine.properties에 해당 액티비티를 설정해야 한다. 
 만일 uengine.properties에 설정이 없다면 내부적으로는 기본적으로 org.uengine.components.activityfilters.InstanceDataAppendingActivityFilter가 실행된다.
 
 새로 만든 Activity Filter는 다음과 같이 설정한다.

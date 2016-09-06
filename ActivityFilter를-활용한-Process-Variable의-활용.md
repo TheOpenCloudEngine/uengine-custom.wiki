@@ -121,3 +121,17 @@ public class JobIdCreationActivityFilter implements ActivityFilter, Serializable
     public void afterComplete(Activity activity, ProcessInstance instance) throws Exception{};
 
 ```
+
+## Activity Filter Configuration
+Activity Filter를 만들면 uengine.properties에 해당 액티비티를 설정해야 한다.
+만일 uengine.properties에 설정이 없다면 내부적으로는 기본적으로 org.uengine.components.activityfilters.InstanceDataAppendingActivityFilter가 실행된다.
+
+새로 만든 Activity Filter는 다음과 같이 설정한다.
+
+```
+##########  activity filters ##########
+defaultactivityfilters=org.uengine.components.activityfilters.InstanceDataAppendingActivityFilter,org.uengine.components.activityfilters.JobIdCreationActivityFilter
+
+```
+
+특정 작업을 하는 Activity Filter가 필요하다면 구분자 ','를 이용해서 설정을 하게 되면 순차적으로 Activity Filter를 태운다.

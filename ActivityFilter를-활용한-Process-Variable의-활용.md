@@ -4,12 +4,12 @@
 
 ### beforeExecute
 
-프로세스가 시작되기 전에 실행된다. 
+프로세스가 단계별로 시작되기 전에 실행된다. 
 
 
 ### afterExecute
 
-프로세스가 완료된 이후에 실행된다.
+프로세스가 단계별로 완료된 이후에 실행된다.
 
 ### afterComplete
 
@@ -56,7 +56,11 @@ public class TestActivityFilter implements ActivityFilter, Serializable {
 
 ```
 해당 Test Activity를 통해서 Activity의 Life Cycle을 확인하는 예제 코드이다.
+결과는 다음과 같이 나타난다.
 
+1. beforeExecute Activity Info activity TracingTag
+2. afterComplete Activity Info activity TracingTag
+3. AfterExecute Activity Info activity TracingTag
 
 ## ActivityFilter를 활용한 비지니스 로직
 

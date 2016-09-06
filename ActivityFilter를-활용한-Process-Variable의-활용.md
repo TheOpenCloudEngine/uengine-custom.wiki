@@ -139,7 +139,8 @@ Activity Filter를 만들면 uengine.properties에 해당 액티비티를 설정
 
 ```
 ##########  activity filters ##########
-defaultactivityfilters=org.uengine.components.activityfilters.InstanceDataAppendingActivityFilter,org.uengine.components.activityfilters.JobIdCreationActivityFilter
+defaultactivityfilters=org.uengine.components.activityfilters.InstanceDataAppendingActivityFilter,org.uengine.components.activityfilters.JobIdCreationActivityFilter,com.abc.filters.TestActivityFilter
+
 
 ```
 

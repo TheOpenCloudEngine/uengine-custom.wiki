@@ -144,4 +144,4 @@ defaultactivityfilters=org.uengine.components.activityfilters.InstanceDataAppend
 
 ```
 
-특정 작업을 하는 Activity Filter가 필요하다면 구분자 ','를 이용해서 설정을 하게 되면 순차적으로 Activity Filter를 태운다.
+특정 작업을 하는 Activity Filter가 더 필요하다면 위와 같이 구분자 ','를 이용해서 설정을 하게 되면 순차적으로 Activity Filter를 태운다.

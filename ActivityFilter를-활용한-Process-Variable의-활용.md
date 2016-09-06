@@ -15,7 +15,7 @@
 
 액티비티가 완료되는 시점에 실행된다.
 
-## Sample ActivityFilter Example
+## Sample ActivityFilter Example For Life Cycle
 
 ```
 package com.abc.filters;

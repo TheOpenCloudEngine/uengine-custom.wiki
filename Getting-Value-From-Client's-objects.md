@@ -11,7 +11,7 @@
     <label for="Input Table">Input Value:</label>
     <input type="text" class="form-control" id="InputValue" value="<%=value.inputValue%>">
 
-    User Name: <% = mw3.getAutowiredObject("org.uengine.codi.model.Session").user.name%>
+    User Name: <%=mw3.getAutowiredObject("org.uengine.codi.mw3.model.Session").user.name%>
 </div>
 
 ```

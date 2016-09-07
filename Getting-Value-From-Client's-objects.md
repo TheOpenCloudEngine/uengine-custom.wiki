@@ -16,6 +16,8 @@
 
 ```
 
+![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14195997_10207832483955654_2125280510012843484_o.jpg)
+
 ## 방법2:  서버 사이드에서 얻어오기 (@AutowiredFromClient)
 
 ### DataInputActivityView.java

@@ -55,12 +55,80 @@ public class ProcessVariablePanel implements ContextAware {
 
 ### ProcessVariablePanel.ejs
 ```
+<table id="listGrid_<%=objectId%>"></table>	
+<br/>
+<div class="panel panel-default">
+    <div class="panel-body">
+
+        <%=fields.elements.here()%>
+        <%=methods.add.here()%>
+
+        <%
+        if(objectMetadata.serviceMethodContexts)
+        for(var i=0; i<objectMetadata.serviceMethodContexts.length; i++){
+            var serviceMethod = objectMetadata.serviceMethodContexts[i];
+
+            if(serviceMethod.inContextMenu || serviceMethod.methodName == "add")
+                continue;
+
+        %><%=methods[serviceMethod.methodName].here()%> <%
+        }
+        %>
+    </div>
+</div>
 
 ```
 
 ### ProcessVariablePanel.ejs.js
 ```
+var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, className){
+	var object = mw3.objects[objectId];
+    var processVariableList = object.elements;
+    
+	console.log(object);
+	console.log("#listGrid_"+objectId);
+	var data = [];
+	
+	//var data = [[48803, "DSK1", "", "02200220", "OPEN"], [48769, "APPR", "", "77733337", "ENTERED"]];
+	
+	for(var k=0; k<processVariableList.length; k++) {
+		console.log(processVariableList[k]);
+		var thisPV = [];
+		thisPV[0] = processVariableList[k].value.name;
+		thisPV[1] = processVariableList[k].value.typeClassName.value;
+		data[k] = thisPV;
+	}
 
+	$("#listGrid_"+objectId).jqGrid({
+	    datatype: "local",
+	    height: 250,
+	    colNames: ['name', 'type'],
+	    colModel: [{
+	        name: 'name',
+	        index: 'name',
+	        width: 100},
+	    {
+	        name: 'type',
+	        index: 'type',
+	        width: 150}
+	    ],
+	    caption: "Stack Overflow Example",
+	});
+
+	var names = ["name", "type"];
+	var mydata = [];
+
+	for (var i = 0; i < processVariableList.length; i++) {
+	    mydata[i] = {};
+	    for (var j = 0; j < data[i].length; j++) {
+	        mydata[i][names[j]] = data[i][j];
+	    }
+	}
+
+	for (var i = 0; i <= mydata.length; i++) {
+	    $("#listGrid_"+objectId).jqGrid('addRowData', i + 1, mydata[i]);
+	}
+};
 ```
 
 

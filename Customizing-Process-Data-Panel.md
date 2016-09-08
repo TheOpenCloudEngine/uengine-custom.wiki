@@ -1,0 +1,85 @@
+# Process Data Input Panel 의 UI 를 변경하는 방법
+모든 uEngine5 의 화면들은 metaworks3 프레임워크를 기반으로 통합됩니다. 따라서 기존의 UI를 변경하고 싶을때에도 마찬가지로 변경하고자 하는 컴포넌트의 ejs와 ejs.js 를 override 폴더에 넣어줌으로써 변경을 가할 수 있습니다.
+
+## Overriding EJS 위치 파악하기
+Process Data Panel 를 대변하는 자바 객체명을 먼저 chrome 개발자 도구의 element 보기를 통하여 확인합니다:
+
+확인 결과, ProcessVariablePanel.java 임을 알 수 있다.
+
+## 기존 Data 구조 파악하기
+기존 ProcessVariablePanel.java 내에 프로세스 변수 정의 데이터가 어떤 형식으로 존재하는지를 파악하기 위하여 먼저 java 소스코드를 보고 이를 json 의 형태로 리턴할 수 있도록 준비한다. 
+
+```
+package org.uengine.kernel.bpmn.face;
+
+...
+
+public class ProcessVariablePanel implements ContextAware {
+
+    List<ProcessVariable> processVariableList = new ArrayList<ProcessVariable>();
+    @Face(faceClass=ProcessVariableListFace.class)
+        public List<ProcessVariable> getProcessVariableList() {
+            return processVariableList;
+        }
+        public void setProcessVariableList(List<ProcessVariable> processVariableList) {
+            this.processVariableList = processVariableList;
+        }
+}
+
+```
+
+```
+{
+   __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
+   processVariableList: [
+      {
+         __className: "org.uengine.kernel.ProcessVariable",
+         name: "a",
+         typeClassName: "java.lang.String"
+      },
+
+      {
+         __className: "org.uengine.kernel.ProcessVariable",
+         name: "b",
+         typeClassName: "java.lang.Long"
+      }
+
+   ]
+}
+
+```
+
+## 변경하고자 하는 UI 를 만들기
+본 예제에서는 jqGrid 를 이용하여 column 2개 짜리 (name, type) 입력 UI를 만들고자 한다. 이를 위하여 jqGrid 를 기반한 UI를 위한 ejs 와 ejs.js 를 작성한다.
+
+### ProcessVariablePanel.ejs
+```
+
+```
+
+### ProcessVariablePanel.ejs.js
+```
+
+```
+
+
+## UI 에서 생선된 javascript object 를 서버로 전달하기
+
+### ProcessVariablePanel.ejs.js 의 getValue overriding
+```
+   this.object = {
+      __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
+      processVariableList: []
+   }
+
+   for(var i in grid){
+      this.object.processVariable[i] = {
+          __className: "org.uengine.kernel.ProcessVariable",
+          name: grid.getRow(i).getValue("name"),
+          type: grid.getRow(i).getValue("type")
+      }
+   }
+
+   return this.object;
+
+```

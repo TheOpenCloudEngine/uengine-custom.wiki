@@ -116,12 +116,14 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 
 ### ProcessVariablePanel.ejs.js 의 getValue overriding
 ```
+....prototype.getValue = function(){
+
    this.object = {
       __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
       processVariableList: []
    }
 
-   for(var i in grid){
+   for(var i in grid.getRows()){
       this.object.processVariable[i] = {
           __className: "org.uengine.kernel.ProcessVariable",
           name: grid.getRow(i).getValue("name"),
@@ -130,5 +132,6 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
    }
 
    return this.object;
+}
 
 ```

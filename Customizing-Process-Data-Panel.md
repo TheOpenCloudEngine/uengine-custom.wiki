@@ -4,6 +4,7 @@
 ## Overriding EJS 위치 파악하기
 Process Data Panel 를 대변하는 자바 객체명을 먼저 chrome 개발자 도구의 element 보기를 통하여 확인합니다:
 
+![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-0/p600x600/14242395_10207840663440136_4169353806023745271_o.jpg)
 확인 결과, ProcessVariablePanel.java 임을 알 수 있다.
 
 ## 기존 Data 구조 파악하기

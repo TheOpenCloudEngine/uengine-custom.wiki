@@ -56,26 +56,6 @@ public class ProcessVariablePanel implements ContextAware {
 ### ProcessVariablePanel.ejs
 ```
 <table id="listGrid_<%=objectId%>"></table>	
-<br/>
-<div class="panel panel-default">
-    <div class="panel-body">
-
-        <%=fields.elements.here()%>
-        <%=methods.add.here()%>
-
-        <%
-        if(objectMetadata.serviceMethodContexts)
-        for(var i=0; i<objectMetadata.serviceMethodContexts.length; i++){
-            var serviceMethod = objectMetadata.serviceMethodContexts[i];
-
-            if(serviceMethod.inContextMenu || serviceMethod.methodName == "add")
-                continue;
-
-        %><%=methods[serviceMethod.methodName].here()%> <%
-        }
-        %>
-    </div>
-</div>
 
 ```
 
@@ -83,7 +63,7 @@ public class ProcessVariablePanel implements ContextAware {
 ```
 var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, className){
 	var object = mw3.objects[objectId];
-    var processVariableList = object.elements;
+    var processVariableList = object.processVariableList.elements;
     
 	console.log(object);
 	console.log("#listGrid_"+objectId);

@@ -5,7 +5,7 @@
 Process Data Panel 를 대변하는 자바 객체명을 먼저 chrome 개발자 도구의 element 보기를 통하여 확인합니다:
 
 ![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-0/p600x600/14242395_10207840663440136_4169353806023745271_o.jpg)
-확인 결과, ProcessVariablePanel.java 임을 알 수 있다.
+확인 결과, ProcessVariablePanel.java 이고, 따라서 uengine-custom/src/main/java/org/uengine/kernel/bpmn/face/ProcessVariablePanel.ejs 와 ejs.js 를 만들어서 override 해야 함을 알 수 있다.
 
 ## 기존 Data 구조 파악하기
 기존 ProcessVariablePanel.java 내에 프로세스 변수 정의 데이터가 어떤 형식으로 존재하는지를 파악하기 위하여 먼저 java 소스코드를 보고 이를 json 의 형태로 리턴할 수 있도록 준비한다. 

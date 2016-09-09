@@ -62,39 +62,42 @@ public class ProcessVariablePanel implements ContextAware {
 ### ProcessVariablePanel.ejs.js
 ```
 var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, className){
-	var object = mw3.objects[objectId];
-    var processVariableList = object.processVariableList.elements;
-    
-	console.log(object);
-	console.log("#listGrid_"+objectId);
+	
+	debugger;
+	this.objectId = objectId;
+    this.object = mw3.objects[this.objectId];
+	
+	console.log(this.object);
+	
+	var processVariableList = this.object.processVariableList.face.elements;
 	var data = [];
 	
-	//var data = [[48803, "DSK1", "", "02200220", "OPEN"], [48769, "APPR", "", "77733337", "ENTERED"]];
-	
 	for(var k=0; k<processVariableList.length; k++) {
-		console.log(processVariableList[k]);
 		var thisPV = [];
 		thisPV[0] = processVariableList[k].value.name;
 		thisPV[1] = processVariableList[k].value.typeClassName.value;
 		data[k] = thisPV;
 	}
 
-	$("#listGrid_"+objectId).jqGrid({
+	$("#listGrid_"+this.objectId).jqGrid({
 	    datatype: "local",
 	    height: 250,
 	    colNames: ['name', 'type'],
 	    colModel: [{
 	        name: 'name',
 	        index: 'name',
-	        width: 100},
+	        width: '50%',
+	        editable: true,},
 	    {
 	        name: 'type',
 	        index: 'type',
-	        width: 150}
+	        width: '50%',
+	        editable: true,}
 	    ],
 	    caption: "Stack Overflow Example",
+	    pager: '#page_'+this.objectId	    
 	});
-
+	
 	var names = ["name", "type"];
 	var mydata = [];
 
@@ -104,10 +107,58 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 	        mydata[i][names[j]] = data[i][j];
 	    }
 	}
-
 	for (var i = 0; i <= mydata.length; i++) {
-	    $("#listGrid_"+objectId).jqGrid('addRowData', i + 1, mydata[i]);
+	    $("#listGrid_"+this.objectId).jqGrid('addRowData', i + 1, mydata[i]);
 	}
+	
+	$("#listGrid_"+this.objectId).navGrid('#page_'+this.objectId,{edit:false,add:false,del:true});
+	$("#listGrid_"+this.objectId).jqGrid('inlineNav','#page_'+this.objectId);
+};
+
+org_uengine_kernel_bpmn_face_ProcessVariablePanel.prototype.getValue = function() {
+	debugger;
+	var gridData = $("#listGrid_"+this.objectId).jqGrid('getGridParam','data');
+	this.object = {
+	      __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
+	      processVariableList: null
+	}
+	
+	var objectFace = {
+			__className: "org.metaworks.FaceWrapped",
+			face:null
+	}
+	
+	objectFace.faceClass = "org.uengine.kernel.bpmn.face.ProcessVariableListFace";
+	
+	
+	var listFace = {
+			__className: "org.uengine.kernel.bpmn.face.ProcessVariableListFace",
+			elements:[]
+			
+	}
+	
+	listFace.className = "org.uengine.kernel.ProcessVariable";
+	
+	
+	for(var i=0;  i<gridData.length; i++){
+		listFace.elements[i] = {
+			   __className: "org.metaworks.model.MetaworksElement",
+			   value:null
+		}
+		
+		listFace.elements[i].value = {
+				__className: "org.uengine.kernel.ProcessVariable",
+		}
+		
+		listFace.elements[i].value.name = gridData[i].name;
+		listFace.elements[i].value.typeClassName=gridData[i].type;
+	}
+	
+	objectFace.face = listFace;
+	
+	this.object.processVariableList = objectFace;
+	
+	return this.object;
 };
 ```
 

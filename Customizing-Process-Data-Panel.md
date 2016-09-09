@@ -115,8 +115,16 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 	$("#listGrid_"+this.objectId).jqGrid('inlineNav','#page_'+this.objectId);
 };
 
+
+```
+
+
+## UI 에서 생선된 javascript object 를 서버로 전달하기
+
+### ProcessVariablePanel.ejs.js 의 getValue overriding
+```
 org_uengine_kernel_bpmn_face_ProcessVariablePanel.prototype.getValue = function() {
-	debugger;
+	
 	var gridData = $("#listGrid_"+this.objectId).jqGrid('getGridParam','data');
 	this.object = {
 	      __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
@@ -160,29 +168,5 @@ org_uengine_kernel_bpmn_face_ProcessVariablePanel.prototype.getValue = function(
 	
 	return this.object;
 };
-```
-
-
-## UI 에서 생선된 javascript object 를 서버로 전달하기
-
-### ProcessVariablePanel.ejs.js 의 getValue overriding
-```
-....prototype.getValue = function(){
-
-   this.object = {
-      __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
-      processVariableList: []
-   }
-
-   for(var i in grid.getRows()){
-      this.object.processVariable[i] = {
-          __className: "org.uengine.kernel.ProcessVariable",
-          name: grid.getRow(i).getValue("name"),
-          type: grid.getRow(i).getValue("type")
-      }
-   }
-
-   return this.object;
-}
 
 ```

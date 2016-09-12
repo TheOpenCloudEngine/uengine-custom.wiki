@@ -57,3 +57,18 @@ public class DataInputActivity extends DefaultActivity {
         }
 
 ```
+
+
+## 방법3:  액티비티의 실행타임에서 얻어오기
+
+```
+    @Override
+    protected void executeActivity(final ProcessInstance instance) throws Exception {
+
+
+        System.out.println("User info is " + MetaworksRemoteService.getComponent(Session.class).getUser().getName());
+
+    }
+
+```
+

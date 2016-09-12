@@ -61,3 +61,72 @@ public class InitiatorSettingActivityFilter implements ActivityFilter, Serializa
 
 }
 ```
+
+
+# SensitiveActivityFilter 를 통한 또 다른 예제 - com.abc.activityfilter.ABCInitActivityFilter
+
+instance.beforeStart 이벤트로 걸러내어 최초 실행시의 정보를 얻어올 수 있으며, 앞서 예제의 RoleMapping 을 사용하지 않고 그냥 userId 만을 property 에서 얻어오는 예제
+
+## com.abc.activityfilter.ABCInitActivityFitler
+
+```
+/*
+ * Created on 2004. 12. 19.
+ */
+package com.abc.activityfilter;
+
+import org.metaworks.dwr.MetaworksRemoteService;
+import org.uengine.codi.mw3.model.Session;
+import org.uengine.kernel.*;
+
+import java.io.Serializable;
+
+
+/**
+ * @author Jinyoung Jang
+ */
+public class ABCInitActivityFilter implements SensitiveActivityFilter, Serializable{
+
+	private static final long serialVersionUID = org.uengine.kernel.GlobalContext.SERIALIZATION_UID;
+	
+	public void afterExecute(Activity activity, final ProcessInstance instance)
+		throws Exception {
+
+	}
+
+	public void afterComplete(Activity activity, ProcessInstance instance) throws Exception {
+
+	}
+	
+	public void beforeExecute(Activity activity, ProcessInstance instance)
+		throws Exception {
+	}
+
+	public void onDeploy(ProcessDefinition definition) throws Exception {
+	}
+
+	public void onPropertyChange(Activity activity, ProcessInstance instance, String propertyName, Object changedValue) throws Exception {
+
+	}
+
+	@Override
+	public void onEvent(Activity activity, ProcessInstance instance, String eventName, Object payload) throws Exception {
+
+		if("instance.beforeStart".equals(eventName)){
+			instance.setProperty("", "initUserId", MetaworksRemoteService.getComponent(Session.class).getUser().getUserId());
+
+		}
+	}
+}
+
+
+```
+
+## 사용시
+
+```
+   @Override
+    protected void executeActivity(final ProcessInstance instance) throws Exception {
+        System.out.println("User info is " + instance.getProperty("","initUserId"));
+    }
+```

@@ -63,9 +63,11 @@ public class InitiatorSettingActivityFilter implements ActivityFilter, Serializa
 ```
 
 
+
+
 # SensitiveActivityFilter 를 통한 또 다른 예제 - com.abc.activityfilter.ABCInitActivityFilter
 
-instance.beforeStart 이벤트로 걸러내어 최초 실행시의 정보를 얻어올 수 있으며, 앞서 예제의 RoleMapping 을 사용하지 않고 그냥 userId 만을 property 에서 얻어오는 예제
+SensitiveActivityFitler (extends ActivityFilter) 를 사용하면 좀더 세밀하게 엔진의 이벤트들을 받을 수 있으며, event 의 유형으로 instance.beforeStart 이벤트로 걸러내어 최초 실행시의 정보를 얻어올 수 있으며, 앞서 예제의 RoleMapping 을 사용하지 않고 그냥 userId 만을 property 에서 얻어오는 예제
 
 ## com.abc.activityfilter.ABCInitActivityFitler
 

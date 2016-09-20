@@ -39,6 +39,7 @@ ABCElementViewActionDelegateForInstanceMonitoring.java에서 시뮬레이션이�
 ModalWindow내에 IFrame를 삽입하므로써 위 코드와 같이 IFrame에 호출할 URI와 iframe의 size 속성을 설정하고 콘트롤러의 jsp를 호출하면 jsp를 호출할 수 있다.
 ModalWindow 역시 해당 size속성을 설정할 수 있기 때문에 같이 size를 설정한다.
 
+ModalWindow에 title를 설정할 수 있다. 설정하지 않으면 ModalWindow에 넘기는 객체 클래스명 (예제에서는 'IFrame')을 모달 팝업창의 타이틀로 기본으로 세팅된다.
 
 ### 테스트용 test-application.xml configuration의 일부
 ```

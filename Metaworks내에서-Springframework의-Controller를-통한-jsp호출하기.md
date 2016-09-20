@@ -22,6 +22,7 @@ public class ABCElementViewActionDelegateForInstanceMonitoring extends ElementVi
             ModalWindow modal = new ModalWindow(iFrame, elementView.getElement().getDescription());
             modal.setHeight(600);
             modal.setWidth(500);
+            modal.setTitle("TestJSP View");
             MetaworksRemoteService.wrapReturn(modal);
         } else if (elementView instanceof HiveActivityView
                 || elementView instanceof SparkActivityView

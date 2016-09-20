@@ -14,10 +14,10 @@ public class ABCElementViewActionDelegateForInstanceMonitoring extends ElementVi
 
         if (elementView instanceof AnalysisActivityView) {
 
-            **IFrame iFrame = new IFrame();**
-            **iFrame.setSrc("/test/test.do");**
-            **iFrame.setHeight("600px");**
-            **iFrame.setWidth("500px");**
+            IFrame iFrame = new IFrame();
+            iFrame.setSrc("/test/test.do");
+            iFrame.setHeight("600px");
+            iFrame.setWidth("500px");
 
             ModalWindow modal = new ModalWindow(iFrame, elementView.getElement().getDescription());
             modal.setHeight(600);
@@ -36,7 +36,8 @@ ABCElementViewActionDelegateForInstanceMonitoring.java에서 시뮬레이션이�
 
 예제에서는 AnalysisActivityView를 등록한다.
 
-ModalWindow내에 Iframe를 삽입하므로써 위 코드와 같이 콘트롤러의 jsp를 호출하면 jsp를 호출할 수 있다.
+ModalWindow내에 IFrame를 삽입하므로써 위 코드와 같이 IFrame에 호출할 URI와 iframe의 size 속성을 설정하고 콘트롤러의 jsp를 호출하면 jsp를 호출할 수 있다.
+ModalWindow 역시 해당 size속성을 설정할 수 있기 때문에 같이 size를 설정한다.
 
 
 ### 테스트용 test-application.xml configuration의 일부

@@ -115,3 +115,5 @@ scope를 prototype으로 지정하고 있다.
 이런 이슈를 방지하기 위해서 Controller에서 @Scope를 통해 리퀘스트 영역으로 설정한다
 
 Service 객체도 @Service가 아닌 @Component로 지정한다. @Component의 경우에는 Scope를 지정할 수 있다.
+
+이렇게 리퀘스트시에만 로직이 돌수 있게 설정해서 관련 이슈를 해결.

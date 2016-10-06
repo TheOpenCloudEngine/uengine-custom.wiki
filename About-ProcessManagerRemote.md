@@ -105,5 +105,7 @@ Metaworks에서는 저 ProcessManagerRemote에 대한 설정을 다음과 같이
 ```
 
 scope를 prototype으로 지정하고 있다. 
+기본적으로 이 scope를 특별히 지정하지 않는다면 singleton이 기본값이다.
 
 이 부분은 [참조 URL](http://www.egovframe.go.kr/wiki/doku.php?id=egovframework:rte:fdl:ioc_container:bean_scope)에서 제공하는 설명을 참조하자.
+

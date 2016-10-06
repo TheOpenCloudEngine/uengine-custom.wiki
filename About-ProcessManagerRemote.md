@@ -88,7 +88,7 @@ public class ProcessService {
 
 이번 프로젝트에서 이 방식을 이용해서 RESTFul API를 만들면서 발생한 이슈는 저 Service객체가 싱글톤 방식으로 작동을 하면서 넘어온 리퀘스트가 Autowired를 통해 가져온 ProcessManagerRemote에서 큐가 싸이면서 발생한 이슈였다.
 
-Metaworks에서는 저 ProcessManagerRemote에 대한 설정을 다음과 같이 하고 있다.
+processManagerBeanForQueue에 대한 설정은 다음과 같다.
 
 ```
 /**
@@ -109,3 +109,7 @@ scope를 prototype으로 지정하고 있다.
 
 이 부분은 [참조 URL](http://www.egovframe.go.kr/wiki/doku.php?id=egovframework:rte:fdl:ioc_container:bean_scope)에서 제공하는 설명을 참조하자.
 
+
+이런 이슈를 방지하기 위해서 Controller에서 @Scope를 통해 리퀘스트 영역으로 설정한다
+
+Service 객체도 @Service가 아닌 @Component로 지정한다. @Component의 경우에는 Scope를 지정할 수 있다.

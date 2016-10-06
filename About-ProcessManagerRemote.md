@@ -86,7 +86,9 @@ public class ProcessService {
 어째든 스프링에서 가장 흔하게 사용하는 방식은 Controller에서 어떤 특정 서비스를 제공하는 서비스객체를 Autowired로 빈을 생성해서 사용한다.
 서비스객체는 일반적으로 @Service를 사용해 빈을 등록하는데 이 방식이 우리가 흔히 알고 있는 방식이다.
 
-이번 프로젝트에서 이 방식을 이용해서 RESTFul API를 만들면서 발생한 이슈는 저 Service객체가 싱글톤 방식으로 작동을 하면서 넘어온 리퀘스트가 Autowired를 통해 가져온 ProcessManagerRemote에서 큐가 싸이면서 발생한 이슈였다.
+이번 프로젝트에서 이 방식을 이용해서 RESTFul API를 만들면서 발생한 이슈는 저 Service객체가 싱글톤 방식으로 작동을 하면서 넘어온 리퀘스트가 Autowired를 통해 가져온 ProcessManagerRemote에서 큐가 싸이면서 발생한 이슈였다. 
+
+분명 ProcessManagerRemote를 Autowired하고 Qualifier를 통해서 prototype의 특정빈을 삽입했는데도 불구하고 prototype으로 작동하지 않는 문제였다.
 
 processManagerBeanForQueue에 대한 설정은 다음과 같다.
 

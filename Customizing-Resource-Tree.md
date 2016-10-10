@@ -389,6 +389,14 @@ public class ModelEditor extends ProcessEditor{
 
 ### SubjectExplorer.ejs.js
 ```
+
+		var resource = new MetaworksObject({
+			__className : "org.uengine.modeling.resource.resources.ProcessResource",
+			path: node.original.path,
+			newName: 'newName'
+		}, 'body');
+			
+		resource.rename();
 ```
 
 ## Resource

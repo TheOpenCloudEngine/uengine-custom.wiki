@@ -24,10 +24,14 @@ public class DataInputActivityView extends ActivityView {
 
     @ServiceMethod(inContextMenu = true, target = ServiceMethod.TARGET_POPUP)//, where = "running")
     public void showDetails( @AutowiredFromClient(payload="instanceId") InstanceMonitorPanel instanceMonitorPanel, @Payload("element")IElement element){
-        **DataInputActivity dataInputActivity = (DataInputActivity)getRealActivity();**
+        DataInputActivity dataInputActivity = (DataInputActivity)getRealActivity();
         MetaworksRemoteService.wrapReturn(new ModalWindow(new Label("detail for " + getElement().getName() + " and the instanceId is " + instanceMonitorPanel.getInstanceId()), "title"));
     }
 
 }
 
 ```
+
+
+
+ActivityView를 상속한 각 각의 커스텀 액티비티 뷰에서 실제 현재 클릭한 액티비티의 정보는 getRealActivity()메소드를 통해서 가져올 수 있다. 

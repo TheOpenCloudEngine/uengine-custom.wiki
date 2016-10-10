@@ -1,12 +1,8 @@
-리소스트리의 변경을 위한 준비
-
-```
-
-```
+# 리소스트리의 UI 변경 
 
 변경한 리소스트리
 
-# SubjectExplorer.ejs.js
+## SubjectExplorer.ejs.js
 ```
 var treeIdSub       = "";
 var inputId      = "";
@@ -286,3 +282,113 @@ function versionManager(node) {
 </div>
 
 ```
+
+
+# 서버사이드 기능의 추가
+
+## ProcessAdminContainerResource 컴포넌트 주입
+
+아래 예제와 같이 새로운 ProcessAdminContainerResource 의 상속체를 만들어, 폴더 복제를 위한 메서드인 copy를 추가하였다. 그리고, 복사해올 위치를 담을 위치를 객체로 넘기기 위한 dummy property 인 copyFromFolderPath를 만들어 주었다. 
+```
+
+package com.abc.modeler;
+
+import org.metaworks.ServiceMethodContext;
+import org.metaworks.annotation.ServiceMethod;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+import org.uengine.modeling.resource.DefaultResource;
+import org.uengine.processadmin.ProcessAdminContainerResource;
+
+/**
+ * Created by jjy on 2016. 10. 10..
+ */
+@Component
+@Scope("prototype")
+public class AnalysisContainerResource extends ProcessAdminContainerResource{
+
+
+    @ServiceMethod(inContextMenu = true, target = ServiceMethodContext.TARGET_POPUP)
+    public void newModel() throws Exception {
+
+        DefaultResource resource = new DefaultResource();
+        resource.setPath(getPath() + "/" + "New Model.model"); //Extension name will be the resource class name mapping
+        resource.setParent(this);
+
+        resource.newOpen();
+    }
+
+    @ServiceMethod(target = ServiceMethod.TARGET_NONE, payload = {"path", "copyFromFolderPath"})
+    public void copy(){
+
+        System.out.println(getCopyFromFolderPath() + " will be copied to " + getPath() );
+
+    }
+
+    String copyFromFolderPath;
+        public String getCopyFromFolderPath() {
+            return copyFromFolderPath;
+        }
+        public void setCopyFromFolderPath(String copyFromFolderPath) {
+            this.copyFromFolderPath = copyFromFolderPath;
+        }
+    
+}
+
+```
+
+그리고 새로운 리소스를 만드는 경우를 New Model.model 로 추가하였으며, 이렇게 하면, URMF (Uengine Resource Management Framework)에 의하여 
+
+```
+org.uengine.modeling.resource.resources.ModelResource
+                        |
+org.uengine.modeling.resource.editor.ModelEditor
+
+```
+의 연계관계가 된다. 즉, ModelResource 는 ModelEditor 라는 동일 폴더내의 컴포넌트와 연결되게 된다. 
+* org.uengine.modeling.resource.resources.[확장자명]Resource, [확장자명]Editor 로 무조건 들어가주어야 한다.
+
+## ModelResource.java 
+
+```
+public class ModelResource extends ProcessResource{
+
+    @ServiceMethod(payload = {"path", "newName"}, target=ServiceMethod.TARGET_NONE)
+    public void rename(){
+        rename(getNewName());
+    }
+
+    String newName;
+        public String getNewName() {
+            return newName;
+        }
+        public void setNewName(String newName) {
+            this.newName = newName;
+        }
+
+}
+
+```
+
+## ModelEditor.java
+
+```
+package org.uengine.modeling.resource.editor;
+
+public class ModelEditor extends ProcessEditor{
+    public ModelEditor() throws Exception {
+    }
+}
+
+```
+
+
+
+## 새롭게 추가된 메서드의 호출
+새롭게 추가된 메서드의 호출은 SubjectExplorer.ejs.js 어디에선가 해주면된다.
+
+### SubjectExplorer.ejs.js
+```
+```
+
+## Resource

@@ -4,4 +4,10 @@ Welcome to the uengine-custom wiki!
 1. [[빌드하기 | building uengine custom]]
 
 # 커스터마이징 하기
-1. 
+
+## Activity Type 만들기
+1. [[Modeling Time Validation Logic 주입하기 | ]]
+1. [[Exception 처리 및 보고 | [Activity Type] Reporting Exceptions]]
+
+
+# 

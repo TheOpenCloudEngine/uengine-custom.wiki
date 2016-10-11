@@ -10,4 +10,4 @@ Welcome to the uengine-custom wiki!
 1. [[Exception 처리 및 보고 | [Activity Type] Reporting Exceptions]]
 
 
-# 
+## Palette 에 Activity Type 추가 하기

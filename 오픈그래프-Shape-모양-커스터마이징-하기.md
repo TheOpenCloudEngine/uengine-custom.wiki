@@ -41,11 +41,15 @@ svg style properties 는 [https://www.w3.org/TR/SVG/styling.html#SVGStylingPrope
 <script>
 //테두리 선 바꾸기
 var element1 = canvas.drawShape([100, 100], new OG.shape.bpmn.A_HumanTask(), [80, 80]);
+==> 모양 그리기
 canvas.setShapeStyle(element1, {stroke: 'red'});
+==> 그린 모양 스타일 변경
 
 //채우기 색상
 var element2 = canvas.drawShape([100, 100], new OG.shape.bpmn.A_HumanTask(), [80, 80]);
+==> 모양 그리기
 canvas.setShapeStyle(element2, {fill: 'red'});
+==> 그린 모양 스타일 변경
 
 //커스텀 선 스타일들 예제
 var edgeShape1 = new OG.EdgeShape([450, 50], [600, 50], '');

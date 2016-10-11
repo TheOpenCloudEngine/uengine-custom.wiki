@@ -55,7 +55,8 @@ public class ProcessVariablePanel implements ContextAware {
 
 ### ProcessVariablePanel.ejs
 ```
-<table id="listGrid_<%=objectId%>"></table>	
+<table id="listGrid_<%=objectId%>"></table>
+<div id="page_<%=objectId%>"></div>	
 
 ```
 
@@ -63,7 +64,6 @@ public class ProcessVariablePanel implements ContextAware {
 ```
 var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, className){
 	
-	debugger;
 	this.objectId = objectId;
     this.object = mw3.objects[this.objectId];
 	
@@ -81,21 +81,38 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 
 	$("#listGrid_"+this.objectId).jqGrid({
 	    datatype: "local",
+	    url:"/test.do",
+	    editurl:'clientArray',
+	    data : mydata,
+	    rowNum : 10,
+	    gridview : true,
+	    sortable:true,
+	    multiselect:true,
+	    sortname:"name",
+	    viewrecords:true,
 	    height: 250,
+	    width:500,
 	    colNames: ['name', 'type'],
 	    colModel: [{
 	        name: 'name',
 	        index: 'name',
 	        width: '50%',
-	        editable: true,},
+	        editable: true,
+	        editrules:{required:true}},
 	    {
 	        name: 'type',
 	        index: 'type',
 	        width: '50%',
-	        editable: true,}
+	        editable: true,
+	        editrules:{required:true},
+	        edittype:"select",
+	        editoptions:{value:"java.lang.String:java.lang.String;java.lang.Long:java.lang.Long;java.lang.Double:java.lang.Double;org.uengine.social.RoleUser:org.uengine.social.RoleUser"}}
 	    ],
-	    caption: "Stack Overflow Example",
 	    pager: '#page_'+this.objectId	    
+	});
+	
+	$(window).resize(function() {
+		$("#listGrid_"+this.objectId).setGridWidth($(this).width() * .100);
 	});
 	
 	var names = ["name", "type"];
@@ -115,7 +132,6 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 	$("#listGrid_"+this.objectId).jqGrid('inlineNav','#page_'+this.objectId);
 };
 
-
 ```
 
 
@@ -124,7 +140,7 @@ var org_uengine_kernel_bpmn_face_ProcessVariablePanel = function(objectId, class
 ### ProcessVariablePanel.ejs.js 의 getValue overriding
 ```
 org_uengine_kernel_bpmn_face_ProcessVariablePanel.prototype.getValue = function() {
-	
+
 	var gridData = $("#listGrid_"+this.objectId).jqGrid('getGridParam','data');
 	this.object = {
 	      __className: "org.uengine.kernel.bpmn.face.ProcessVariablePanel",
@@ -168,5 +184,4 @@ org_uengine_kernel_bpmn_face_ProcessVariablePanel.prototype.getValue = function(
 	
 	return this.object;
 };
-
 ```

@@ -2,6 +2,8 @@
 
 index.html 에서 다음과 같은 스크립트를 추가하도록 합니다.
 
+### 일반 Shape 의 경우
+
 예) OG.shape.bpmn.A_Task 의 기본 모양을 바꾸고자 할 경우
 
 ```
@@ -28,6 +30,39 @@ OG.shape.bpmn.A_Task.prototype.createShape = function () {
 });
 </script>
 ```
+
+### 선 Shape 일 경우
+
+```
+<script>
+$(function(){
+OG.shape.EdgeShape.prototype.createShape = function () {
+	if (this.geom) {
+		return this.geom;
+	}
+
+	this.geom = new OG.Line(this.from, this.to);
+	this.geom.style = new OG.geometry.Style({
+		stroke: "black",  ==> 선 색
+		fill: "none",
+		"fill-opacity": 0,
+		"stroke-width": 1.5,  ==> 선 두께
+		"stroke-opacity": 1,  ==> 선 투명도
+		"edge-type": "plain",
+		"arrow-start": "none",  ==> 시작 모양(화살표 등)
+		"arrow-end": "block",  ==> 끝 모양
+		"stroke-dasharray": "- ",  ==> 선 모양(스트링 형태에 따라 점선 처리된다)
+		"label-position": "center",
+		"stroke-linejoin": "round",
+		cursor: "pointer"
+	});
+	
+	return this.geom;
+};
+});
+</script>
+```
+
 ### SVG 스타일
 
 오픈그래프 스타일은 svg style 규칙을 따르므로 일반 css 와는 틀립니다.

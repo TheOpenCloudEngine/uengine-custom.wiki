@@ -33,3 +33,29 @@ OG.shape.bpmn.A_Task.prototype.createShape = function () {
 오픈그래프 스타일은 svg style 규칙을 따르므로 일반 css 와는 틀립니다.
 
 svg style properties 는 [https://www.w3.org/TR/SVG/styling.html#SVGStylingProperties](https://www.w3.org/TR/SVG/styling.html#SVGStylingProperties) 를 참조하시길 바랍니다.
+
+
+## 프로그래밍을 통해 동적으로 스타일을 변경해야 할때
+
+```
+<script>
+//테두리 선 바꾸기
+var element1 = canvas.drawShape([100, 100], new OG.shape.bpmn.A_HumanTask(), [80, 80]);
+canvas.setShapeStyle(element1, {stroke: 'red'});
+
+//채우기 색상
+var element2 = canvas.drawShape([100, 100], new OG.shape.bpmn.A_HumanTask(), [80, 80]);
+canvas.setShapeStyle(element2, {fill: 'red'});
+
+//커스텀 선 스타일들 예제
+var edgeShape1 = new OG.EdgeShape([450, 50], [600, 50], '');
+var edgeShape2 = new OG.EdgeShape([450, 100], [600, 100], 'label');
+var edgeShape3 = new OG.EdgeShape([450, 150], [600, 150], 'label');
+var edgeShape4 = new OG.EdgeShape([450, 200], [600, 200], 'label');
+canvas.drawShape(null, edgeShape1, null, {'edge-type': 'plain', "arrow-start": "none", "arrow-end": "open-wide-long"});
+canvas.drawShape(null, edgeShape2, null, {'edge-type': 'straight', "arrow-start": "classic-wide-long", "arrow-end": "block-wide-long", 'stroke-dasharray': '-', 'stroke-width': 4});
+canvas.drawShape(null, edgeShape3, null, {'edge-type': 'straight', "arrow-start": "none", "arrow-end": "diamond-wide-long", 'stroke-dasharray': '.', 'stroke-width': 6});
+canvas.drawShape(null, edgeShape4, null, {'edge-type': 'straight', "arrow-start": "none", "arrow-end": "oval-wide-long", 'stroke-dasharray': '-.'});
+</script>
+```
+

@@ -2,17 +2,22 @@
 
 ### DataInputActivityView.ejs.js
 ```
-var com_abc_activitytype_DataInputActivityView = function(objectId, className){
+var com_abc_activitytype_view_DataInputActivityView = function(objectId, className){
 
     org_uengine_kernel_view_ActivityView.apply(this, new Array(objectId, className));
 
-    $(this.element).bind("mouseover", {objectId: this.objectId}, function (event, ui) {
+    $(this.element).mouseup({objectId: this.objectId}, function (event, ui) {
         var view = mw3.objects[event.data.objectId];
-        console.log(JSON.stringify(view.element));
+        var activity = view.element;
+
+        console.log(activity.name);
+        console.log(activity.inputValue);
+        console.log(activity.outValue);
     });
 
 }
-extend(com_abc_activitytype_DataInputActivityView, "org_uengine_kernel_view_ActivityView");
+extend(com_abc_activitytype_view_DataInputActivityView, "org_uengine_kernel_view_ActivityView");
+
 
 ```
 

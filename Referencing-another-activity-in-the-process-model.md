@@ -7,7 +7,7 @@
 ```
 @ServiceMethod(...)
     public Object showProperty(
-                @AutowiredFromClient(payload = "elementViewList[__className=='com.abc.activitytype.view.DataInputActivityView' && toEdge==value.fromEdge].element.outValue.name") Canvas canvas
+                @AutowiredFromClient(payload = "elementViewList[__className=='com.abc.activitytype.view.DataInputActivityView' && fromEdge==value.fromEdge].element.outValue.name") Canvas canvas
    ...
     )
 ```

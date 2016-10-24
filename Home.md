@@ -11,3 +11,7 @@ Welcome to the uengine-custom wiki!
 
 
 ## Palette 에 Activity Type 추가 하기
+
+
+## Resource Management 관련
+1. [[Multiple Resource Navigator and Resource Store Base | Multiple Resource Navigator and Resource Store Base]]

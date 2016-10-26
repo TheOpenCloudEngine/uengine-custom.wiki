@@ -39,3 +39,12 @@ public class DataInputActivityView extends ActivityView {
 }
 
 ```
+
+# 변형된 예시들
+
+다음 예시는 복잡한 상황에서 하나 이상의 모든 유형의 이전 액티비티를 얻어오는 변형된 예시입니다.
+```
+@AutowiredFromClient(
+   payload = "elementViewList[value.fromEdge.indexOf(toEdge) > -1].element"
+) Canvas canvas
+```

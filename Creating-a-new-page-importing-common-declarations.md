@@ -269,16 +269,17 @@ AnalysisEditorPanel.ejs.js 를 변경하여 window.title 에 값을 넣도록 �
 
 ```
 var com_abc_modeler_AnalysisEditorPanel = function(objectId, className){
-    org_uengine_essencia_portal_EssenciaEditorPanel.apply(this, new Array(objectId, className)); 
+    org_uengine_essencia_portal_EssenciaEditorPanel.apply(this, new Array(objectId, className)); //equals to super(objectId, className) in java
 
     var object = mw3.objects[objectId];
 
     if(object.resourcePath){
-        window.title = "[" + object.resourcePath + "]";
+//        document.title = "[" + object.resourcePath + "]";
+        document.title = "[" + object.resourceName + "] - Codi";
     }
 
 }
-extend(com_abc_modeler_AnalysisEditorPanel, "org_uengine_essencia_portal_EssenciaEditorPanel"); 
+extend(com_abc_modeler_AnalysisEditorPanel, "org_uengine_essencia_portal_EssenciaEditorPanel");  //equals to extends in java
 ```
 
 물론, AnalysisEditorPanel.ejs 도 만들어 주어야 한다:

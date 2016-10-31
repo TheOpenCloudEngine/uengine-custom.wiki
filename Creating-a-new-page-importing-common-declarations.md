@@ -264,3 +264,23 @@ public class AnalysisProcessAdminWorkbench extends Workbench {
 }
 ```
 
+### 열려진 Resource 명으로 window title 변경하기
+AnalysisProcessAdminWorkbench.ejs.js 를 변경하여 window.title 에 값을 넣도록 처리한다. 
+
+```
+var com_abc_modeler_AnalysisProcessAdminWorkbench = function(objectId, className){
+    this.objectId = objectId;
+    this.className = className;
+    this.object = mw3.objects[this.objectId];
+    this.objectDivId = mw3._getObjectDivId(this.objectId);
+    this.objectDiv = $('#' + this.objectDivId);
+
+    if(this.object.defaultLoadingResourcePath){
+         window.title = this.object.defaultLoadingResourcePath;
+    }
+
+    ...
+}
+
+
+```

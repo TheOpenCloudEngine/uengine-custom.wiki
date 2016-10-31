@@ -9,6 +9,7 @@ Welcome to the uengine-custom wiki!
 
 ### Page customization
 1. [[공통 페이지 기반에서 새로운 페이지 만들기|Creating a new page importing common declarations]]
+
 ### Activity Type 만들기
 1. [[Modeling Time Validation Logic 주입하기 | ]]
 1. [[Exception 처리 및 보고 | [Activity Type] Reporting Exceptions]]

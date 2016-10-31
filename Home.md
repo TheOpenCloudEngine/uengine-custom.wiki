@@ -5,13 +5,17 @@ Welcome to the uengine-custom wiki!
 
 # 커스터마이징 하기
 
-## Activity Type 만들기
+## Process Designer
+
+### Page customization
+1. [[공통 페이지 기반에서 새로운 페이지 만들기|Creating a new page importing common declarations]]
+### Activity Type 만들기
 1. [[Modeling Time Validation Logic 주입하기 | ]]
 1. [[Exception 처리 및 보고 | [Activity Type] Reporting Exceptions]]
 
 
-## Palette 에 Activity Type 추가 하기
+### Palette 에 Activity Type 추가 하기
 
 
-## Resource Management 관련
+### Resource Management 관련
 1. [[Multiple Resource Navigator and Resource Store Base | Multiple Resource Navigator and Resource Store Base]]

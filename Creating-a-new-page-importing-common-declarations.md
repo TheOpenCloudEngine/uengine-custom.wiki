@@ -131,3 +131,136 @@ To reuse the javascripts importations, style sheets, basic page settings, javasc
 
 
 So, once you add any javascript, css, function declarations to the mw3_commons.jsp, all the pages importing mw3_commons.jsp will be affected, you don’t have to add that for every pages.
+
+## 적용사례
+
+별도 탭(브라우저 윈도우) 으로 새로운 프로세스 디자이너 열기
+
+### ProcessResource.java 에 우클릭으로 새로운 윈도우로 페이지 뛰우기
+ToBlank 는 새로운 탭을 열어서 resource-editor.jsp 를 호출한다. resource-editor.jsp는 기존의 index.jsp에서 호출하던 StartCodi 를 확장하여 시작과 동시에 resourcePath 에 전달된 리소스를 바로 열도록 처리한다.
+```
+public class ProcessResource extends DefaultResource {
+...
+@ServiceMethod(target=ServiceMethodContext.TARGET_APPEND, inContextMenu = true, callByContent = true)
+public void openInNewWindow(){
+    MetaworksRemoteService.wrapReturn(new ToBlank("resource-editor.jsp?resourcePath=" + getPath() + "&accessToken=" + session.getEmployee().getEmail()));
+}
+
+}
+```
+
+### resource-editor.jsp 
+
+resource-editor.jsp는 기존의 index.jsp에서 호출하던 StartCodi 를 확장하여 시작과 동시에 resourcePath 에 전달된 리소스를 바로 열도록 처리한다. 이를 위해서 ABCStarter (extends StartCodi) 를 만들어서 TransactionContext 의 shared value 로 defaultLoadingResourcePath 라는 key 로 넘긴다.
+
+```
+<%@include file="mw3_common.jsp" %>
+
+<script>
+
+    function loadMetaworksObject(){
+
+        var resourcePath = request.getParameter('resourcePath');
+        var accessToken = request.getParameter('accessToken');
+
+        new MetaworksObject({
+            __className : "com.abc.portal.ABCStarter",
+            key : 'loader',
+            resourcePath: resourcePath,
+            accessToken: accessToken,
+            defaultLoadingResourcePath: resourcePath
+        }, 'body');
+
+    }
+
+</script>
+
+```
+
+### ABCStarter.java
+
+```
+public class ABCStarter extends StartCodi{
+
+    String defaultLoadingResourcePath;
+
+        public String getDefaultLoadingResourcePath() {
+            return defaultLoadingResourcePath;
+        }
+
+        public void setDefaultLoadingResourcePath(String defaultLoadingResourcePath) {
+            this.defaultLoadingResourcePath = defaultLoadingResourcePath;
+        }
+
+
+    @Override
+    @ServiceMethod(payload={"key","lastVisitPage", "lastVisitValue", "ssoService", "defaultLoadingResourcePath"}, target= ServiceMethodContext.TARGET_APPEND)
+    public Object load() throws Exception {
+        if(getDefaultLoadingResourcePath()!=null){
+            TransactionContext.getThreadLocalInstance().setSharedContext("defaultLoadingResourcePath", getDefaultLoadingResourcePath());
+        }
+
+        return super.load();
+    }
+
+    @Override
+    public Object[] login() throws Exception {
+        if(getDefaultLoadingResourcePath()!=null){
+            TransactionContext.getThreadLocalInstance().setSharedContext("defaultLoadingResourcePath", getDefaultLoadingResourcePath());
+        }
+
+        return super.login();
+    }
+}
+```
+
+
+### AnalysisProcessAdminWorkbench.java
+
+```
+package com.abc.modeler;
+
+...
+
+public class AnalysisProcessAdminWorkbench extends Workbench {
+
+
+    public AnalysisProcessAdminWorkbench() throws Exception {
+
+        super(new SubjectExplorer());
+
+   …   
+        String defaultLoadingResourcePath = (String) TransactionContext.getThreadLocalInstance().getSharedContext("defaultLoadingResourcePath");
+
+        if(defaultLoadingResourcePath!=null){
+            setDefaultLoadingResource(defaultLoadingResourcePath);
+            //setEditorPanel(defaultLoadingResource._newAndOpen(false));
+        }else{
+    …
+        }
+
+
+    }
+
+
+    String defaultLoadingResource;
+        public String getDefaultLoadingResource() {
+            return defaultLoadingResource;
+        }
+        public void setDefaultLoadingResource(String defaultLoadingResource) {
+            this.defaultLoadingResource = defaultLoadingResource;
+        }
+
+
+    @ServiceMethod(onLoad = true, target= ServiceMethodContext.TARGET_POPUP, payload = "defaultLoadingResource")
+    @Available(condition = "defaultLoadingResource != null”)   // defaultLoadingResource 가 존재할때만 onLoad 처리된다.
+
+    public void loadDefaultResource() throws Exception {
+        DefaultResource defaultLoadingResource = (DefaultResource) DefaultResource.createResource(getDefaultLoadingResource());
+
+        defaultLoadingResource._newAndOpen(false);
+    }
+
+}
+```
+

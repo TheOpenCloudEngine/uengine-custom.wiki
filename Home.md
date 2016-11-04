@@ -14,6 +14,8 @@ Welcome to the uengine-custom wiki!
 1. [[Modeling Time Validation Logic 주입하기 | ]]
 1. [[Exception 처리 및 보고 | [Activity Type] Reporting Exceptions]]
 
+### Activity Filter 만들기
+1. [[ProcessInstance Table 에 오류코드나 메시지를 저장하는 필터로직 샘플|implementing ActivityFilter to Error Report To ProcessInstance table]]
 
 ### Palette 에 Activity Type 추가 하기
 

@@ -47,6 +47,6 @@ public class ErrorReportToProcessInstanceFilter implements SensitiveActivityFilt
 
 in uengine.properties, add the filter class to the list.
 ```
-defaultactivityfilters=....,org.uengine.components.activityfilters.ErrorReportToProcessInstanceFilter
+defaultactivityfilters=<existing filters>,org.uengine.components.activityfilters.ErrorReportToProcessInstanceFilter
 
 ```

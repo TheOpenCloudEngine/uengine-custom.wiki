@@ -31,10 +31,9 @@ var com_abc_activitytype_DataInputActivity = function(objectId, className){
     this.object = mw3.objects[objectId];        //when the value comes from server.
 
    
-    $("#InputTable").bind('change', function(){
-         $.ajax('/analysis/' + $("#InputTable").val() + '/fields', function(){}, function(){...});
-
-     });
+//    $("#InputTable").bind('change', function(){
+//         $.ajax('/analysis/' + $("#InputTable").val() + '/fields', function(){}, function(){...});
+//     });
 }
 
 

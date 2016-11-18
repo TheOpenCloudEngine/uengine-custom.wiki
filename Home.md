@@ -19,6 +19,9 @@ Welcome to the uengine-custom wiki!
 
 ### Palette 에 Activity Type 추가 하기
 
+### Library, Web Page Resource 관리
+1. [[불필요한 라이브러리와 리소스 제외시켜 빌드하기|excluding undesired libararies and resources]]
+
 
 ### Resource Management 관련
 1. [[Multiple Resource Navigator and Resource Store Base | Multiple Resource Navigator and Resource Store Base]]
